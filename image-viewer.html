@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Image Viewer</title>
+    <style>
+        body { display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; background:#111; color:#fff; font-family:system-ui,Segoe UI,Roboto,Arial; }
+        .viewer { text-align:center; max-width:92vw; }
+        img { max-width:100%; height:auto; border-radius:6px; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+        .meta { margin-top:12px; color:#ddd; font-size:14px; }
+        a.button { display:inline-block; margin-top:18px; padding:8px 14px; background:#1d61ab; color:#fff; text-decoration:none; border-radius:6px; }
+    </style>
+</head>
+<body>
+    <div class="viewer">
+        <img id="viewerImage" src="" alt="">
+        <div class="meta"><strong id="imageName"></strong></div>
+        <a class="button" id="backBtn" href="index.html">Back</a>
+    </div>
+
+    <script>
+        // Read ?src= and ?name= from query string, fallback to hash
+        function qs(key) {
+            const params = new URLSearchParams(location.search);
+            return params.get(key) || '';
+        }
+        const src = qs('src') || decodeURIComponent(location.hash.slice(1)) || '';
+        const name = qs('name') || src.split('/').pop() || 'Image';
+        const img = document.getElementById('viewerImage');
+        const nameEl = document.getElementById('imageName');
+        if (!src) {
+            nameEl.textContent = 'No image supplied';
+            img.alt = 'No image';
+        } else {
+            img.src = src;
+            img.alt = name;
+            nameEl.textContent = name;
+        }
+
+        // Make back button return to previous page if available
+        const backBtn = document.getElementById('backBtn');
+        backBtn.addEventListener('click', (e) => {
+            // allow default link
+        });
+    </script>
+</body>
+</html>
